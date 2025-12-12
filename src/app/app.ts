@@ -1,12 +1,13 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { Animal } from './animal/animal';
+import { configuracion } from './modelos/Configuracion';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [Animal],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('AprendiendoConMiamor');
+  public configuracion = configuracion;
 }

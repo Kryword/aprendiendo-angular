@@ -1,0 +1,24 @@
+<input type="text" disabled placeholder="Introduce algo" (blur)="onBlur()" (keyup.enter)="keyUp()"/>
+
+<h1>Lista de animales: </h1>
+
+<input type="text" placeholder="Especie" [(ngModel)]="especieIntroducida" />
+<button (click)="agregar()">MamameS</button>
+
+<ul>
+    <li *ngFor="let animal of this.animales; let indice = index">
+        {{animal.especie}} - {{animal.color}} - <strong>{{animal.precio}} €</strong>
+        <span *ngIf="!animal.esAcuatico"> comida de tierra</span>
+        <span *ngIf="animal.esAcuatico"> comida de mar</span>
+        ----
+        <div [ngSwitch]="animal.precio">
+            <span *ngSwitchCase="303.99">BARATO</span>
+            <span *ngSwitchCase="999">CARO</span>
+            <span *ngSwitchCase="10000">PERFECTO</span>
+        </div>
+
+        <button (click)="borrar(indice)">Pulsame</button>
+    </li>
+</ul>
+
+
